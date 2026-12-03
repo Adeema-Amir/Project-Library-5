@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookWise — Smart Library & Book Recommender</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="strip" id="strip"></div>
+
+<header class="navbar">
+  <a class="brand" href="#catalog"><div class="logo">📖</div><div><b>BOOKWISE</b><small>Smart Library &amp; Recommender</small></div></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#catalog">Catalog</a>
+    <a href="#recommender">Recommender</a>
+    <a href="#loans">Issued Books</a>
+    <a href="#about">Categories</a>
+  </nav>
+  <div class="nav-right" id="navRight"></div>
+</header>
+
+<main>
+<!-- CATALOG -->
+<section class="page active" id="page-catalog">
+  <div class="hero">
+    <h1>Discover Your Next Great Read in Seconds.</h1>
+    <p>Search by title, author, or subject, issue books with automatic due dates, or let our smart quiz pick a book for you.</p>
+    <div class="search-row">
+      <input type="search" id="search" placeholder="🔍 Search by title, author or subject...">
+      <a href="#recommender" class="btn amber">✨ Launch Book Recommender</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="metrics" id="metrics"></div>
+
+    <div class="card toolbar">
+      <div class="pills" id="catPills"></div>
+      <div class="selects">
+        <label>Availability<select id="availSel"><option value="all">All Books</option><option value="avail">Available Only</option><option value="issued">Issued Only</option></select></label>
+        <label>Sort by<select id="sortSel"><option value="featured">Featured</option><option value="title">Title (A–Z)</option><option value="rating">Rating (High to Low)</option><option value="new">Newest Added</option></select></label>
+      </div>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+    <div class="grid" id="bookGrid"></div>
+
+    <h2 class="sec-title">⭐ Book of the Week</h2>
+    <div id="spotlight"></div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h4>📖 BookWise</h4><p>A smart digital library for students, teachers and librarians. Search, issue, return and get personal book suggestions.</p></div>
+      <div><h4>Library Rules</h4><p>• Show your Student ID when issuing<br>• Keep books clean and undamaged<br>• Return on or before the due date</p></div>
+      <div><h4>Quick Links</h4><a href="#catalog">Catalog</a><a href="#recommender">Recommender</a><a href="#loans">Issued Books</a><a href="#about">Categories &amp; Rules</a><a href="#admin">Librarian Portal</a></div>
+    </div>
+    <div class="copy">© <span id="yr"></span> BookWise — works 100% offline. Standard loan period: <span id="footDays">7</span> days.</div>
+  </footer>
+</section>
+
+<!-- RECOMMENDER -->
+<section class="page" id="page-recommender"><div class="container">
+  <h1 class="page-title">Smart Book Recommender</h1>
+  <div class="card quiz" id="quizCard">
+    <div class="steps" id="quizSteps"></div>
+    <h3 id="quizQ"></h3>
+    <div class="opts" id="quizOpts"></div>
+    <div class="btn-row"><button class="btn ghost" id="quizBack">← Back</button><button class="btn indigo" id="quizNext">Next →</button></div>
+  </div>
+  <div id="recoArea" hidden>
+    <div class="reco-head"><h2 class="sec-title" style="margin:0">🎯 Your Top 3 Matches</h2><button class="btn amber" id="retake">↺ Retake Quiz</button></div>
+    <div class="grid reco" id="recoGrid"></div>
+  </div>
+</div></section>
+
+<!-- LOANS -->
+<section class="page" id="page-loans"><div class="container">
+  <h1 class="page-title">Issued Books &amp; Due Tracker</h1>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>Book Title</th><th>Borrower</th><th>Student ID</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th></th></tr></thead>
+    <tbody id="loanBody"></tbody></table></div>
+  <h2 class="sec-title">Recent Activity Log</h2>
+  <div class="card" id="logList"></div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about"><div class="container">
+  <h1 class="page-title">Reading Guide &amp; Categories</h1>
+  <div class="grid">
+    <div class="card cat"><div class="ci">🔬</div><h3>Science &amp; Tech</h3><p>Physics, computing and inventions explained clearly.</p><span class="who">Best for: Matric science students and coding beginners</span></div>
+    <div class="card cat"><div class="ci">📐</div><h3>Mathematics</h3><p>Problem-solving methods, logic and practice banks.</p><span class="who">Best for: Class 9–10 maths learners and olympiad fans</span></div>
+    <div class="card cat"><div class="ci">🏛</div><h3>History &amp; Biography</h3><p>Lives of great leaders and the story of nations.</p><span class="who">Best for: Pakistan Studies students and inspiration seekers</span></div>
+    <div class="card cat"><div class="ci">📚</div><h3>Literature &amp; Fiction</h3><p>Novels and classics that build vocabulary and imagination.</p><span class="who">Best for: Fiction readers and English-paper preparation</span></div>
+    <div class="card cat"><div class="ci">🎓</div><h3>General Knowledge &amp; Exam Prep</h3><p>Study skills, habits and board-exam strategy guides.</p><span class="who">Best for: Students preparing for FBISE exams</span></div>
+  </div>
+  <h2 class="sec-title">Borrowing Rules &amp; Guidelines</h2>
+  <div class="grid">
+    <div class="card rule"><h4>⏳ Standard Loan Period</h4><p>Books are issued for <b id="ruleDays">7</b> days. The due date is set automatically when you borrow.</p></div>
+    <div class="card rule"><h4>🧼 Care of Books</h4><p>Keep books clean and dry. No writing, folding or tearing pages. Report damage to the librarian.</p></div>
+    <div class="card rule"><h4>🔁 Renewals</h4><p>A book can be renewed once if nobody is waiting. Visit the librarian before the due date.</p></div>
+    <div class="card rule"><h4>📝 Request a New Title</h4><p>Missing a book? Give the librarian the title and author and we will consider adding it.</p></div>
+  </div>
+</div></section>
+
+<!-- ADMIN -->
+<section class="page" id="page-admin"><div class="container">
+  <div id="loginView">
+    <div class="card login-card">
+      <div class="logo big">🔒</div><h2>Librarian Login</h2>
+      <p class="muted">Demo login: <b>admin</b> / <b>library123</b></p>
+      <label>Username</label><input id="lUser" autocomplete="username">
+      <label>Password</label>
+      <div class="pw"><input id="lPass" type="password" autocomplete="current-password"><button type="button" id="pwToggle">👁</button></div>
+      <div class="error" id="lErr"></div>
+      <button class="btn indigo full" id="lBtn">Login</button>
+    </div>
+  </div>
+  <div id="adminView" hidden>
+    <div class="admin-head"><div><h1>Librarian Control Dashboard</h1><p>Manage books, loans and library settings.</p></div><button class="btn red" id="logout2">Logout</button></div>
+    <div class="two-col">
+      <div class="card">
+        <h3 id="bfTitle">➕ Add New Book to Catalog</h3>
+        <form id="bookForm">
+          <input type="hidden" id="bId">
+          <label>Book Title</label><input id="bTitle" required>
+          <label>Author</label><input id="bAuthor" required>
+          <div class="row2">
+            <div><label>Category</label><select id="bCat"></select></div>
+            <div><label>Reading Style</label><select id="bStyle"><option>Concept</option><option>Story</option><option>Practical</option></select></div>
+          </div>
+          <div class="row2">
+            <div><label>Pages</label><input type="number" id="bPages" min="20" max="2000" value="200" required></div>
+            <div><label>Rating (1–5)</label><input type="number" id="bRating" min="1" max="5" step="0.1" value="4" required></div>
+          </div>
+          <label>Description</label><textarea id="bDesc" rows="3" required></textarea>
+          <div class="btn-row"><button class="btn indigo" type="submit" id="bSubmit">Add Book</button><button type="button" class="btn ghost" id="bCancel" hidden>Cancel Edit</button></div>
+        </form>
+        <h3 class="mt">⚙ Default Loan Duration</h3>
+        <div class="inline"><input type="number" id="loanDays" min="1" max="60"><button class="btn amber" id="saveDays">Save (days)</button></div>
+        <h3 class="mt">♻ Reset Demo Library Data</h3>
+        <p class="muted">Restores the 12 default books and sample loans.</p>
+        <button class="btn red" id="resetBtn">Restore Demo Data</button>
+      </div>
+      <div class="card">
+        <h3>📦 Manage Existing Inventory</h3>
+        <div class="inv" id="inventory"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <form class="modal-box" id="issueForm">
+    <h3>📘 Issue Book</h3><p class="muted" id="issueBook"></p>
+    <input type="hidden" id="issueId">
+    <label>Student Name</label><input id="iName" required placeholder="e.g. Ali Raza">
+    <label>Roll / Student ID</label><input id="iSid" required placeholder="e.g. FB-1021">
+    <p class="muted" id="issueDue" style="margin-top:10px"></p>
+    <div class="btn-row"><button class="btn indigo" type="submit">Confirm Issue</button><button type="button" class="btn ghost" id="issueCancel">Cancel</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
